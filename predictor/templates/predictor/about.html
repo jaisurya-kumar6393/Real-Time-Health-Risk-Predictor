@@ -1,0 +1,162 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>About - Heart Disease Predictor</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Poppins', sans-serif;
+      color: #fff;
+      background: url("{% static 'images/heart-bg2.jpg' %}") no-repeat center center fixed;
+      background-size: cover;
+      animation: fadeInBg 3s ease-in-out forwards;
+    }
+
+    @keyframes fadeInBg {
+      from { opacity: 0; transform: scale(1.05); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .overlay {
+      background-color: rgba(0, 0, 0, 0.75);
+      padding: 90px 20px 50px;
+      min-height: 100vh;
+    }
+
+    .navbar-custom {
+      background-color: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(10px);
+    }
+
+    .navbar-brand, .nav-link {
+      color: #fff !important;
+    }
+
+    .nav-link.active, .nav-link:hover {
+      color: #ffc107 !important;
+    }
+
+    .about-section {
+      max-width: 1000px;
+      margin: auto;
+    }
+
+    .about-section h2 {
+      font-size: 2.5rem;
+      font-weight: bold;
+      margin-bottom: 40px;
+      text-align: center;
+    }
+
+    .about-section h4 {
+      margin-top: 30px;
+      color: #0dcaf0;
+    }
+
+    .about-section p {
+      line-height: 1.7;
+      margin-bottom: 10px;
+    }
+
+    footer {
+      background-color: rgba(0, 0, 0, 0.85);
+      color: #ccc;
+      padding: 25px 0;
+      text-align: center;
+      font-size: 0.9rem;
+    }
+
+    .highlight {
+      color: #ffc107;
+      font-weight: 500;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ✅ Navbar -->
+<nav class="navbar navbar-expand-lg navbar-custom fixed-top">
+  <div class="container">
+    <a class="navbar-brand" href="/">❤️ Health Predictor</a>
+    <div class="collapse navbar-collapse justify-content-center">
+      <ul class="navbar-nav">
+        <li class="nav-item"><a class="nav-link" href="/">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="/predict/">Predict</a></li>
+        <li class="nav-item"><a class="nav-link active" href="/about/">About</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- ✅ Main Content -->
+<div class="overlay">
+  <section class="about-section">
+    <h2>About Heart Disease Predictor</h2>
+    <p>This application uses machine learning to predict the risk of heart disease based on various health parameters. Below is a detailed explanation of each input field used in the prediction:</p>
+
+    <h4>1. Age</h4>
+    <p><span class="highlight">Range:</span> 29–77 years</p>
+    <p>Risk increases with age, especially over 50 years.</p>
+
+    <h4>2. Sex</h4>
+    <p><span class="highlight">Values:</span> 0 = Female, 1 = Male</p>
+    <p>Males are statistically at a higher risk than females.</p>
+
+    <h4>3. Chest Pain Type (cp)</h4>
+    <p><span class="highlight">Values:</span> 0 = Typical Angina, 1 = Atypical Angina, 2 = Non-anginal Pain, 3 = Asymptomatic</p>
+    <p><span class="highlight">High Risk:</span> Value 3 indicates asymptomatic cases which are most dangerous.</p>
+
+    <h4>4. Resting Blood Pressure (trestbps)</h4>
+    <p><span class="highlight">Range:</span> 94–200 mmHg</p>
+    <p>Above 130 mmHg may indicate hypertension and increases risk.</p>
+
+    <h4>5. Cholesterol (chol)</h4>
+    <p><span class="highlight">Range:</span> 126–564 mg/dl</p>
+    <p>Higher cholesterol (>240) is a strong risk factor for heart disease.</p>
+
+    <h4>6. Fasting Blood Sugar (fbs)</h4>
+    <p><span class="highlight">Values:</span> 0 = FBS < 120 mg/dl, 1 = FBS > 120 mg/dl</p>
+    <p>High fasting blood sugar indicates possible diabetes, increasing heart risk.</p>
+
+    <h4>7. Resting ECG (restecg)</h4>
+    <p><span class="highlight">Values:</span> 0 = Normal, 1 = ST-T abnormality, 2 = Left ventricular hypertrophy</p>
+    <p>Abnormal ECGs (1 or 2) may suggest cardiac issues.</p>
+
+    <h4>8. Maximum Heart Rate Achieved (thalach)</h4>
+    <p><span class="highlight">Range:</span> 71–202 bpm</p>
+    <p>Lower heart rate under stress could be a sign of blockage.</p>
+
+    <h4>9. Exercise-Induced Angina (exang)</h4>
+    <p><span class="highlight">Values:</span> 0 = No, 1 = Yes</p>
+    <p>If yes, suggests narrowed arteries or reduced blood flow.</p>
+
+    <h4>10. ST Depression (oldpeak)</h4>
+    <p><span class="highlight">Range:</span> 0.0–6.2</p>
+    <p>Higher value reflects worse prognosis, especially under stress.</p>
+
+    <h4>11. Slope of ST Segment (slope)</h4>
+    <p><span class="highlight">Values:</span> 0 = Upsloping, 1 = Flat, 2 = Downsloping</p>
+    <p>Flat or downsloping segments are associated with higher risk.</p>
+
+    <h4>12. Number of Major Vessels Colored by Fluoroscopy (ca)</h4>
+    <p><span class="highlight">Range:</span> 0–4</p>
+    <p>Higher number indicates more blockages.</p>
+
+    <h4>13. Thalassemia (thal)</h4>
+    <p><span class="highlight">Values:</span> 1 = Normal, 2 = Fixed Defect, 3 = Reversible Defect</p>
+    <p>Fixed/reversible defects are serious cardiac conditions.</p>
+  </section>
+</div>
+
+<!-- ✅ Footer -->
+<footer>
+  <p>&copy; 2025 HeartPredictor | Built with ❤️ and Machine Learning</p>
+</footer>
+
+</body>
+</html>

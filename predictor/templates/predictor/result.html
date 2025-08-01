@@ -1,0 +1,105 @@
+<!-- predictor/templates/predictor/result.html -->
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Prediction Result</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Poppins', sans-serif;
+      background: url("{% static 'images/heart-bg3.jpg' %}") no-repeat center center fixed;
+      background-size: cover;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .overlay {
+      background-color: rgba(0, 0, 0, 0.6);
+      height: 100vh;
+      width: 100%;
+      color: white;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 30px;
+      animation: fadeIn 2s ease-in-out;
+    }
+
+    .overlay h1 {
+      font-size: 3.5rem;
+      margin-bottom: 30px;
+      animation: slideDown 1.2s ease;
+    }
+
+    .overlay h2 {
+      font-size: 2.2rem;
+      background-color: rgba(255, 255, 255, 0.1);
+      padding: 20px 30px;
+      border-radius: 10px;
+      animation: fadeInUp 1.5s ease;
+    }
+
+    .high-risk {
+      color: #ff4c4c;
+    }
+
+    .low-risk {
+      color: #4cff6b;
+    }
+
+    .btn-custom {
+      margin-top: 30px;
+      font-size: 1.1rem;
+      padding: 12px 25px;
+      border-radius: 8px;
+      background-color: #ffd700;
+      color: #000;
+      border: none;
+      animation: fadeIn 2.5s ease;
+      text-decoration: none;
+    }
+
+    .btn-custom:hover {
+      background-color: #ffc107;
+      color: #000;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes slideDown {
+      from { transform: translateY(-30px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    @keyframes fadeInUp {
+      from { transform: translateY(40px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="overlay">
+    <h1>🧬 Prediction Result</h1>
+    <h2 class="{% if 'High Risk' in result %}high-risk{% else %}low-risk{% endif %}">
+      {{ result }}
+    </h2>
+
+    <div class="mt-4">
+      <a href="/" class="btn-custom">🏠 Go to Home</a>
+      <a href="/predict/" class="btn-custom ms-3">🔁 Try Again</a>
+    </div>
+  </div>
+
+</body>
+</html>
