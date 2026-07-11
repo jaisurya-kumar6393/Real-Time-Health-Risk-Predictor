@@ -1,11 +1,14 @@
+from pathlib import Path
+
 from django.shortcuts import render
 import joblib
 import pandas as pd
 
-model = joblib.load('predictor/heart_disease_model.pkl')  # model path
+MODEL_PATH = Path(__file__).resolve().parent / "heart_disease_model.pkl"
+model = joblib.load(MODEL_PATH)
 
 def home(request):
-    return render(request, 'predictor/home.html')
+    return render(request, 'index.html')
 
 def predict_heart_disease(request):
     if request.method == 'POST':
